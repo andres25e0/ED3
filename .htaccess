@@ -1,0 +1,4 @@
+RewriteEngine On
+# Todas las peticiones se envían a la carpeta pública (public/),
+# así src/, view/, logs/ y database/ no quedan expuestos en el navegador
+RewriteRule ^(.*)$ public/$1 [L]

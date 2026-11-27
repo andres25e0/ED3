@@ -1,0 +1,132 @@
+============================================================
+$_SERVER EN PHP - GUÍA COMPLETA
+============================================================
+
+$_SERVER es una SUPERGLOBAL (variable global automática) en PHP
+que contiene información sobre el entorno del servidor y la
+ejecución del script: cabeceras HTTP, rutas, ubicaciones de
+archivos, etc. Al ser superglobal, está disponible en todos los
+ámbitos del script sin usar 'global $_SERVER'.
+
+
+============================================================
+ADVERTENCIA DE SEGURIDAD FUNDAMENTAL
+============================================================
+
+NUNCA confíes ciegamente en los valores de $_SERVER.
+
+La documentación oficial advierte que muchos de sus contenidos
+(especialmente SERVER_NAME y las variables que empiezan por
+HTTP_) son proporcionados por el CLIENTE y pueden ser
+manipulados.
+
+Úsalos siempre con validación y saneamiento, como tratarías
+cualquier otra entrada de usuario.
+
+
+============================================================
+VARIABLES MÁS UTILIZADAS
+============================================================
+
+[ PHP_SELF ]
+  Descripción: Nombre del archivo del script actual relativo
+               al directorio raíz.
+  Notas: RIESGO DE SEGURIDAD (XSS). Puede incluir input del
+         usuario si se accede vía URL amigable.
+         Se recomienda usar SCRIPT_NAME en su lugar.
+
+[ SCRIPT_NAME ]
+  Descripción: Ruta del script actual, excluyendo la query
+               string.
+  Notas: Alternativa más segura a PHP_SELF.
+
+[ DOCUMENT_ROOT ]
+  Descripción: Directorio raíz del servidor web donde se
+               ejecuta el script actual.
+  Notas: Muy útil para rutas de inclusión de archivos.
+         Puede no estar definido en todos los servidores (ej. IIS).
+
+[ SERVER_NAME ]
+  Descripción: Nombre del host del servidor.
+  Notas: Puede ser manipulado por el cliente si UseCanonicalName
+         está desactivado en Apache.
+
+[ REMOTE_ADDR ]
+  Descripción: Dirección IP del cliente que realiza la petición.
+  Notas: LA ÚNICA FUENTE FIABLE para obtener la IP del usuario.
+         No confíes en HTTP_X_FORWARDED_FOR para seguridad
+         (bans, etc.) porque es fácilmente falsificable.
+
+[ REQUEST_METHOD ]
+  Descripción: Método HTTP usado para acceder a la página
+               (GET, POST, HEAD, etc.).
+  Notas: Esencial para validar formularios y APIs.
+
+[ REQUEST_URI ]
+  Descripción: URI completa solicitada (ruta + query string).
+  Notas: Útil para redirecciones y para saber la URL exacta
+         solicitada.
+
+[ QUERY_STRING ]
+  Descripción: La query string de la URL, si existe.
+  Notas: Contiene los parámetros GET en bruto.
+
+[ HTTP_USER_AGENT ]
+  Descripción: Cadena de identificación del navegador del
+               cliente.
+  Notas: Útil para estadísticas o adaptar contenido, pero NO
+         para seguridad (es falsificable).
+
+[ HTTPS ]
+  Descripción: Indica si la conexión es segura (HTTPS).
+  Notas: Puede no estar definida o estar vacía.
+         Comprueba con isset() o !empty().
+
+
+============================================================
+EJEMPLO PRÁCTICO
+============================================================
+
+<?php
+// Obtener la IP del cliente de forma segura
+$ip_cliente = $_SERVER['REMOTE_ADDR'];
+
+// Obtener el método de la petición
+$metodo = $_SERVER['REQUEST_METHOD'];
+
+// Construir una URL base segura (evitando PHP_SELF)
+$url_actual = "http://" . $_SERVER['SERVER_NAME'] .
+              $_SERVER['SCRIPT_NAME'];
+
+// Comprobar si la conexión es HTTPS
+$es_https = (!empty($_SERVER['HTTPS']) &&
+             $_SERVER['HTTPS'] !== 'off') ? true : false;
+
+echo "Tu IP es: " . htmlspecialchars($ip_cliente) . "<br>";
+echo "Método usado: " . $metodo . "<br>";
+echo "¿Conexión segura? " . ($es_https ? 'Sí' : 'No');
+?>
+
+
+============================================================
+CONSEJOS ADICIONALES
+============================================================
+
+- LISTADO COMPLETO: Puedes ver todos los valores disponibles
+  en tu entorno específico creando un archivo PHP con
+  <?php phpinfo(); ?> o usando var_dump($_SERVER);
+
+- CLI vs WEB: Al ejecutar PHP desde la línea de comandos (CLI),
+  muchas de estas variables no estarán definidas o no tendrán
+  sentido (ej. DOCUMENT_ROOT suele estar vacío).
+
+- PROXY: Si tu servidor está detrás de un proxy inverso,
+  variables como REMOTE_ADDR pueden mostrar la IP del proxy,
+  no la del cliente final. En ese caso se usan cabeceras como
+  HTTP_X_FORWARDED_FOR, pero solo bajo estrictas medidas de
+  confianza y configuración del proxy.
+
+
+============================================================
+FIN DEL DOCUMENTO
+============================================================
