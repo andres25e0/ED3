@@ -1,16 +1,11 @@
-/* ==========================================================================
-   Estilos Personalizados - Miraculous Reseñas (style.css)
-   ========================================================================== */
-
-/* Paleta cromática y tipografía del tema */
 :root {
-    --mlb-red: #d62828;          /* Ladybug */
+    --mlb-red: #d62828;
     --mlb-red-dark: #a4161a;
-    --mlb-red-light: #ff5a5f;    /* rojo para texto sobre fondo negro */
+    --mlb-red-light: #ff5a5f;
     --mlb-black: #161616;
-    --mlb-green: #3fa34d;        /* Cat Noir */
+    --mlb-green: #3fa34d;
     --mlb-green-dark: #2b7a35;
-    --mlb-gold: #f4b400;         /* estrellas de calificación */
+    --mlb-gold: #f4b400;
     --font-title: 'Fredoka', 'Segoe UI', sans-serif;
     --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
@@ -30,7 +25,6 @@ h2 {
     color: var(--mlb-black);
 }
 
-/* Colores del tema aplicados a Bootstrap */
 .bg-primary {
     background-color: var(--mlb-red) !important;
 }
@@ -55,7 +49,6 @@ h2 {
     color: var(--mlb-green) !important;
 }
 
-/* Botones y estados de acción (hover, focus, active y disabled) */
 .btn {
     border-radius: 50rem;
     font-weight: 600;
@@ -104,14 +97,12 @@ h2 {
     --bs-btn-active-border-color: var(--mlb-green-dark);
 }
 
-/* Formularios */
 .form-control:focus,
 .form-select:focus {
     border-color: var(--mlb-red);
     box-shadow: 0 0 0 0.25rem rgba(214, 40, 40, 0.2);
 }
 
-/* Cabecera y navegación */
 .site-header {
     background-color: var(--mlb-black);
     border-bottom: 4px solid var(--mlb-red);
@@ -138,7 +129,6 @@ h2 {
     background-color: var(--mlb-black);
 }
 
-/* Logotipo */
 .logo-img {
     transition: transform 0.3s ease;
 }
@@ -152,7 +142,6 @@ h2 {
     text-decoration: underline;
 }
 
-/* Sección Hero con los puntos de la mariquita */
 .hero-section {
     background-color: var(--mlb-red);
     background-image:
@@ -177,7 +166,6 @@ h2 {
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
-/* Tarjetas */
 .card-miraculous {
     border-top: 4px solid var(--mlb-red) !important;
     border-radius: 1rem;
@@ -206,7 +194,6 @@ h2 {
     font-style: italic;
 }
 
-/* Datos de la portada digital */
 .portada-datos dt {
     color: var(--mlb-red);
     font-family: var(--font-title);
@@ -218,7 +205,6 @@ h2 {
     margin-bottom: 0;
 }
 
-/* Efectos Hover */
 .hover-lift {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -232,13 +218,11 @@ h2 {
     color: var(--mlb-red) !important;
 }
 
-/* Pie de página */
 .site-footer {
     background-color: var(--mlb-black);
     border-top: 4px solid var(--mlb-green);
 }
 
-/* Clases Útiles */
 .max-w-700 {
     max-width: 700px;
 }

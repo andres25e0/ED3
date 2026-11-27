@@ -31,7 +31,6 @@ public function connect(): PDO{
    if($this->pdo === null){
             SimpleLogger::getInstance()->info("Se inicia proceso de creación 
             de conexión",["clase"=>get_class($this)]);
-            //Data Source NAme
             $dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->database};charset=utf8mb4";
             try{
                 $this->pdo = new PDO($dsn, $this->user, $this->password,[
@@ -49,7 +48,6 @@ public function connect(): PDO{
         }
         return $this->pdo;
 }
-//Metodo de consultas SELECT
   public function query(string $sql, array $params = []): array{
         try{
             $stmt = $this->connect()->prepare($sql);
@@ -61,7 +59,6 @@ public function connect(): PDO{
             throw $ex;
         }
     }
-    //Metodo para operaciones de escritura (INSERT, UPDATE,DELETE
 public function execute(string $sql, array $params = []): int{
         try{
             $stmt = $this->connect()->prepare($sql);

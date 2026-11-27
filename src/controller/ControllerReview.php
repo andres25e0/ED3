@@ -1,11 +1,9 @@
 <?php
     class ControllerReview extends Controller{
 
-    private static ?ControllerReview $instance = null; //varible statica de tipo ControllerReview
-                                                    //llamada $instance nulla
-    public static function getInstance(): self{ //metodo para recuperar una instancia de tipo
-                                                //ControllerReview
-        if(self::$instance === null){//si no existe la instancia se crea
+    private static ?ControllerReview $instance = null;
+    public static function getInstance(): self{
+        if(self::$instance === null){
         self::$instance = new self();
         }
         return self::$instance;
@@ -21,7 +19,6 @@
         if($object->getComment() === "") throw new Exception("Se debe proporcionar un comentario");
         return true;
     }
-    //temporadas registradas (para el nombre de cada reseña y la lista del formulario)
     private function getSeasons():array{
         return ControllerSeason::getInstance()->getRepository()->getAll();
     }
@@ -43,7 +40,7 @@
 public function new():void{
         $titleDlg = "Agregar reseña";
         $objReview = new Review();
-        $objReview->setAuthor($_SESSION["userName"] ?? "");//por defecto el autor es el usuario en sesión
+        $objReview->setAuthor($_SESSION["userName"] ?? "");
         $listSeason = array();
         $errors = [];
 
@@ -55,7 +52,7 @@ public function new():void{
                 $objReview->setAuthor(trim($_POST["author"]));
                 $objReview->setRating((int)$_POST["rating"]);
                 $objReview->setComment(trim($_POST["comment"]));
-                $this->save($objReview);//este es metodo save le envio objReview
+                $this->save($objReview);
                 header("Location: ./main");
                 exit;
             }

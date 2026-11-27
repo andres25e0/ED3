@@ -1,11 +1,9 @@
-<!-- Administración de Usuarios (sección solo para usuarios autenticados) -->
 <section id="usuarios" class="py-5 bg-light border-top">
     <div class="container">
         <div class="text-center max-w-700 mx-auto mb-4">
             <h2 class="h3 fw-bold mb-2">Usuarios</h2>
             <p class="text-muted">Personas que pueden iniciar sesión y administrar las reseñas</p>
             <a href="./new" class="btn btn-primary"><i class="fa-solid fa-user-plus me-1"></i> Agregar usuario</a>
-            <!-- Sección de errores -->
             <?php foreach($errors as $error){ ?>
                 <div class="alert alert-danger py-2 mt-3" role="alert"><i class="fa-solid fa-circle-exclamation me-1"></i> <?=htmlspecialchars($error)?></div>
             <?php } ?>

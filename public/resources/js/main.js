@@ -1,11 +1,6 @@
-// ==========================================================================
-// Manipulación del DOM y Scripts Interactivos - Miraculous Reseñas (main.js)
-// ==========================================================================
-
 document.addEventListener('DOMContentLoaded', () => {
     console.log('Miraculous Reseñas iniciado correctamente.');
 
-    // 1. Filtrado dinámico de las Temporadas en el DOM
     const filterInput = document.getElementById('filter-temporadas');
     const temporadaCards = document.querySelectorAll('.temporada-card');
 
@@ -24,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Confirmación antes de eliminar un registro
     const deleteForms = document.querySelectorAll('.form-delete');
     deleteForms.forEach((form) => {
         form.addEventListener('submit', (e) => {
@@ -35,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Estado de carga del botón al enviar un formulario (evita doble envío)
     const dataForms = document.querySelectorAll('.form-data');
     dataForms.forEach((form) => {
         form.addEventListener('submit', () => {

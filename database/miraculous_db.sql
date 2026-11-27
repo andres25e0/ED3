@@ -1,8 +1,3 @@
--- ==========================================================================
--- Base de datos: Miraculous - Reseñas de temporadas (MariaDB)
--- Ejecutar completo en DBeaver (Alt+X) o en la consola de MariaDB.
--- Usuario de prueba: admin@miraculous.com / Ladybug2026
--- ==========================================================================
 CREATE DATABASE IF NOT EXISTS miraculous_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE miraculous_db;
 
@@ -10,7 +5,6 @@ DROP TABLE IF EXISTS review;
 DROP TABLE IF EXISTS season;
 DROP TABLE IF EXISTS user;
 
--- Usuarios que pueden iniciar sesión (la contraseña se guarda cifrada con password_hash)
 CREATE TABLE user(
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -19,7 +13,6 @@ CREATE TABLE user(
     password VARCHAR(255) NOT NULL
 );
 
--- Temporadas de la serie
 CREATE TABLE season(
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -27,7 +20,6 @@ CREATE TABLE season(
     description TEXT NOT NULL
 );
 
--- Reseñas de cada temporada (si se elimina la temporada se eliminan sus reseñas)
 CREATE TABLE review(
     id INT AUTO_INCREMENT PRIMARY KEY,
     season_id INT NOT NULL,
@@ -37,7 +29,6 @@ CREATE TABLE review(
     CONSTRAINT fk_review_season FOREIGN KEY (season_id) REFERENCES season(id) ON DELETE CASCADE
 );
 
--- Datos iniciales
 INSERT INTO user(name, phone, email, password) VALUES
 ('Administrador', '7771234567', 'admin@miraculous.com', '$2y$10$xB4YO7Tq//.1tbPi6qNHKOxLTm2rRAigVyi/bN.XgzjJBU9S1Xlte');
 

@@ -1,4 +1,3 @@
 RewriteEngine On
-# Si el archivo solicitado no existe, la petición se envía al controlador frontal (index.php)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [QSA,L]

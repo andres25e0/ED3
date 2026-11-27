@@ -1,4 +1,3 @@
-<!-- Temporadas -->
 <section id="temporadas" class="py-5 bg-light border-top">
     <div class="container">
         <div class="text-center max-w-700 mx-auto mb-4">
@@ -14,7 +13,6 @@
                 </div>
                 <?php } ?>
             </div>
-            <!-- Sección de errores -->
             <?php foreach($errors as $error){ ?>
                 <div class="alert alert-danger py-2 mt-3" role="alert"><i class="fa-solid fa-circle-exclamation me-1"></i> <?=htmlspecialchars($error)?></div>
             <?php } ?>

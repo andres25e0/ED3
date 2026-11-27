@@ -45,7 +45,6 @@ class User{
     public function setPassword(string $value):void{
         $this->password = $value;
     }
-    //Generar la representacion en forma de cdena de texto de un objeto -- carrera
     public function toString(){
         return "[{$this->id}] {$this->name}";
     }

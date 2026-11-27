@@ -1,11 +1,9 @@
 <?php
     class ControllerUser extends Controller{
 
-    private static ?ControllerUser $instance = null; //varible statica de tipo ControllerUser
-                                                    //llamada $instance nulla
-    public static function getInstance(): self{ //metodo paa recuperar una instancia de tipo
-                                                //ControllerUser
-        if(self::$instance === null){//si
+    private static ?ControllerUser $instance = null;
+    public static function getInstance(): self{
+        if(self::$instance === null){
         self::$instance = new self();
         }
         return self::$instance;
@@ -19,7 +17,6 @@
         if($object->getEmail() === "") throw new Exception("Se debe de proporcionar un email");
         if($object->getPhone() === "") throw new Exception("Se debe de proporcionar un número");
         if($object->getPassword() === "") throw new Exception("Se debe de proporcionar una contraseña");
-        //el email se usa para iniciar sesión, por eso no se puede repetir
         $userEmail = $this->getRepository()->getByEmail($object->getEmail());
         if($userEmail != null && $userEmail->getId() != $object->getId()) throw new Exception("Ya existe un usuario con ese email");
         return true;
@@ -48,11 +45,9 @@ public function new():void{
                 $objUser->setPhone(trim($_POST["phone"]));
                 $objUser->setEmial(trim($_POST["email"]));
                 if($_POST["password"] !== ""){
-                    //se cifra la contraseña antes de guardarla
                     $passwordSeguro = password_hash($_POST["password"], PASSWORD_DEFAULT);
                     $objUser->setPassword($passwordSeguro);
                 }else if($objUser->getId() != 0){
-                    //al editar sin escribir contraseña se conserva la actual (ya cifrada)
                     $objUser->setPassword($this->getRepository()->getById($objUser->getId())?->getPassword() ?? "");
                 }
                 $this->getInstance()->save($objUser);
@@ -82,7 +77,6 @@ public function edit():void{
  public function delete():void{
         $errors = [];
         try{
-            //no se permite eliminar el usuario con el que se inició sesión
             if(!empty($_POST) && $_POST["id"] != $_SESSION["userId"]){
                 $objUser = $this->getInstance()->getRepository()->delete($_POST["id"]);
             }
@@ -99,18 +93,13 @@ public function login():void{
                 $email = trim($_POST["email"]);
                 $password = $_POST["password"];
 
-                /* Realizar proceso de autenticación */
-                /* Validamos la existencia del usuario */
                 $user = $this->getRepository()->getByEmail($email);
                 if($user == null) throw new Exception("No se ha encontrado el usuario");
 
-                /* Validamos la contraseña */
-                if(!password_verify($password, $user->getPassword()))//password_verify no devuelve true
-                    //Negamos para que entre la exception
+                if(!password_verify($password, $user->getPassword()))
                     throw new Exception("Contraseña incorrecta");
 
-                /* Se ha autenticado el usuario */
-                session_regenerate_id(true);//nuevo id de sesión al autenticarse
+                session_regenerate_id(true);
                 $_SESSION["userId"] = $user->getId();
                 $_SESSION["userName"] = $user->getName();
                 $_SESSION["userEmail"] = $user->getEmail();
@@ -125,7 +114,6 @@ public function login():void{
         require_once("./view/user/loginUserView.php");
     }
 public function logout():void{
-        /* Se eliminan los datos de la sesión y se destruye */
         session_unset();
         session_destroy();
         header("Location: ./");

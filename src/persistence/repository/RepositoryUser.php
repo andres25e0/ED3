@@ -3,14 +3,13 @@ class RepositoryUser extends Repository{
     public function __construct(){
         $this->table="user";
     }
-    //buscar un usuario por su email (se usa para el inicio de sesión)
     public function getByEmail(string $email):?User{
         try{
             $sql = "SELECT * FROM {$this->table} WHERE email = :email";
             $parameters = ["email"=>$email];
             $resultset = MyConnetion::getInstance()
                 ->query($sql,$parameters);
-            $object = null;//si no existe el usuario se regresa null
+            $object = null;
             foreach($resultset as $row){
                 $object = $this->toObject($row);
             }
@@ -21,7 +20,6 @@ class RepositoryUser extends Repository{
             throw $ex;
         }
     }
-    //convertir un array un objeto
     protected function toObject($row):User{
         $obj = new User();
             $obj->setId($row["id"]);
@@ -31,7 +29,6 @@ class RepositoryUser extends Repository{
             $obj->setPassword($row["password"]);
         return $obj;
     }
-    //convertir un objeto un array la bd entrega esto trabaja con aray
     protected function toArray($object):array{
         return [
             "id" => $object->getId(),

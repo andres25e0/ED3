@@ -1,6 +1,4 @@
 <?php
-    //interconectar la vista con el repositorio
-    //logica de negocio
     abstract class Controller{
 
     protected ?Repository $repository;

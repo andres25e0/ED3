@@ -1,10 +1,7 @@
 <?php
-//ruta actual para marcar la sección activa del menú
 $uri = rawurldecode(parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH));
-//icono de candado en las secciones que requieren iniciar sesión
 $lock = isset($_SESSION["login"]) ? "" : '<i class="fa-solid fa-lock ms-1 small" title="Requiere iniciar sesión"></i>';
 ?>
-<!-- Navegación Principal -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm" aria-label="Navegación Principal">
     <div class="container">
         <h2 class="visually-hidden">Navegación Principal</h2>

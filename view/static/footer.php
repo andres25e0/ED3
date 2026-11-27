@@ -1,4 +1,3 @@
-<!-- Pie de Página / Footer -->
 <footer class="site-footer text-white pt-5 pb-3">
     <div class="container">
         <div class="row g-4" id="contacto">

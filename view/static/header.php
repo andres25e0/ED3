@@ -1,4 +1,3 @@
-<!-- Cabecera Principal -->
 <header class="site-header text-white py-3">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
         <a href="<?=$base?>/" class="d-flex align-items-center gap-3 text-decoration-none">

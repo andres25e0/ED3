@@ -1,11 +1,9 @@
 <?php
     class ControllerSeason extends Controller{
 
-    private static ?ControllerSeason $instance = null; //varible statica de tipo ControllerSeason
-                                                    //llamada $instance nulla
-    public static function getInstance(): self{ //metodo para recuperar una instancia de tipo
-                                                //ControllerSeason
-        if(self::$instance === null){//si no existe la instancia se crea
+    private static ?ControllerSeason $instance = null;
+    public static function getInstance(): self{
+        if(self::$instance === null){
         self::$instance = new self();
         }
         return self::$instance;
@@ -42,7 +40,7 @@ public function new():void{
                 $objSeason->setName(trim($_POST["name"]));
                 $objSeason->setYear((int)$_POST["year"]);
                 $objSeason->setDescription(trim($_POST["description"]));
-                $this->save($objSeason);//este es metodo save le envio objSeason
+                $this->save($objSeason);
                 header("Location: ./main");
                 exit;
             }
@@ -69,7 +67,6 @@ public function edit():void{
         $errors = [];
         try{
             if(!empty($_POST)){
-                //al eliminar la temporada la BD también elimina sus reseñas (ON DELETE CASCADE)
                 $this->getInstance()->getRepository()->delete($_POST["id"]);
             }
         }catch(Exception $ex){

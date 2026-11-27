@@ -1,4 +1,3 @@
-<!-- Portada / Inicio -->
 <section class="hero-section text-white text-center py-5 position-relative overflow-hidden">
     <div class="container py-4 position-relative z-1">
         <div class="row justify-content-center">
@@ -14,7 +13,6 @@
     <div class="hero-bg-overlay"></div>
 </section>
 
-<!-- Propósito del sistema y accesos rápidos -->
 <section class="py-5">
     <div class="container">
         <div class="text-center max-w-700 mx-auto mb-4">
@@ -56,7 +54,6 @@
     </div>
 </section>
 
-<!-- Portada digital: datos académicos del proyecto -->
 <section id="portada" class="py-5 bg-light border-top">
     <div class="container">
         <div class="row g-4 align-items-center">

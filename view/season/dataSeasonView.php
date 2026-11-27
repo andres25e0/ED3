@@ -1,11 +1,9 @@
-<!-- Formulario de Temporada -->
 <section id="temporadas" class="py-5 bg-light border-top">
     <div class="container">
         <div class="max-w-700 mx-auto">
             <h2 class="h3 fw-bold text-center mb-2"><?=$titleDlg?></h2>
             <p class="text-muted text-center">Proporciona los datos de la temporada</p>
 
-            <!-- Sección de errores -->
             <?php foreach($errors as $error){ ?>
                 <div class="alert alert-danger py-2" role="alert"><i class="fa-solid fa-circle-exclamation me-1"></i> <?=htmlspecialchars($error)?></div>
             <?php } ?>

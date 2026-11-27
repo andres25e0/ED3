@@ -35,7 +35,6 @@ class Season{
     public function setDescription(string $value):void{
         $this->description = $value;
     }
-    //Generar la representacion en forma de cadena de texto de un objeto -- temporada
     public function toString(){
         return "[{$this->id}] {$this->name}";
     }

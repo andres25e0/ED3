@@ -43,7 +43,6 @@ class Review{
     public function setComment(string $value):void{
         $this->comment = $value;
     }
-    //Generar la representacion en forma de cadena de texto de un objeto -- reseña
     public function toString(){
         return "[{$this->id}] {$this->author} ({$this->rating})";
     }

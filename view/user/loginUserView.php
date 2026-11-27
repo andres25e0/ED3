@@ -1,4 +1,3 @@
-<!-- Inicio de sesión -->
 <section id="login" class="py-5 bg-light border-top">
     <div class="container">
         <div class="row justify-content-center">
@@ -11,7 +10,6 @@
                             <p class="text-muted small mb-0">Ingresa con tu email y contraseña para administrar las reseñas</p>
                         </div>
 
-                        <!-- Sección de errores -->
                         <?php foreach($errors as $error){ ?>
                             <div class="alert alert-danger py-2" role="alert"><i class="fa-solid fa-circle-exclamation me-1"></i> <?=htmlspecialchars($error)?></div>
                         <?php } ?>

@@ -1,11 +1,9 @@
-<!-- Formulario de Usuario -->
 <section id="usuarios" class="py-5 bg-light border-top">
     <div class="container">
         <div class="max-w-700 mx-auto">
             <h2 class="h3 fw-bold text-center mb-2"><?=$titleDlg?></h2>
             <p class="text-muted text-center">Proporciona los datos del usuario</p>
 
-            <!-- Sección de errores -->
             <?php foreach($errors as $error){ ?>
                 <div class="alert alert-danger py-2" role="alert"><i class="fa-solid fa-circle-exclamation me-1"></i> <?=htmlspecialchars($error)?></div>
             <?php } ?>
@@ -28,7 +26,6 @@
                 </div>
                 <div class="mb-4">
                     <label for="password" class="form-label fw-semibold">Contraseña</label>
-                    <!-- la contraseña nunca se muestra; al editar se deja vacía para conservar la actual -->
                     <input type="<?=$tipoPassword?>" id="password" name="password" class="form-control" autocomplete="new-password"
                         placeholder="<?=$objUser->getId() == 0 ? "Escribe una contraseña" : "Deja vacío para conservar la contraseña actual"?>" <?=$objUser->getId() == 0 ? "required" : ""?>>
                 </div>
