@@ -1,0 +1,248 @@
+/* ==========================================================================
+   Estilos Personalizados - Miraculous Reseñas (style.css)
+   ========================================================================== */
+
+/* Paleta cromática y tipografía del tema */
+:root {
+    --mlb-red: #d62828;          /* Ladybug */
+    --mlb-red-dark: #a4161a;
+    --mlb-red-light: #ff5a5f;    /* rojo para texto sobre fondo negro */
+    --mlb-black: #161616;
+    --mlb-green: #3fa34d;        /* Cat Noir */
+    --mlb-green-dark: #2b7a35;
+    --mlb-gold: #f4b400;         /* estrellas de calificación */
+    --font-title: 'Fredoka', 'Segoe UI', sans-serif;
+    --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    color: #2b2b2b;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand, .btn {
+    font-family: var(--font-title);
+}
+
+h2 {
+    color: var(--mlb-black);
+}
+
+/* Colores del tema aplicados a Bootstrap */
+.bg-primary {
+    background-color: var(--mlb-red) !important;
+}
+
+.bg-success {
+    background-color: var(--mlb-green) !important;
+}
+
+.bg-dark {
+    background-color: var(--mlb-black) !important;
+}
+
+.text-primary {
+    color: var(--mlb-red) !important;
+}
+
+.text-mlb-red {
+    color: var(--mlb-red-light) !important;
+}
+
+.text-mlb-green {
+    color: var(--mlb-green) !important;
+}
+
+/* Botones y estados de acción (hover, focus, active y disabled) */
+.btn {
+    border-radius: 50rem;
+    font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active,
+.btn:disabled {
+    transform: none;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--mlb-red);
+    --bs-btn-border-color: var(--mlb-red);
+    --bs-btn-hover-bg: var(--mlb-red-dark);
+    --bs-btn-hover-border-color: var(--mlb-red-dark);
+    --bs-btn-active-bg: var(--mlb-black);
+    --bs-btn-active-border-color: var(--mlb-black);
+    --bs-btn-disabled-bg: var(--mlb-red);
+    --bs-btn-disabled-border-color: var(--mlb-red);
+    --bs-btn-focus-shadow-rgb: 214, 40, 40;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--mlb-red);
+    --bs-btn-border-color: var(--mlb-red);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--mlb-red);
+    --bs-btn-hover-border-color: var(--mlb-red);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--mlb-red-dark);
+    --bs-btn-active-border-color: var(--mlb-red-dark);
+    --bs-btn-focus-shadow-rgb: 214, 40, 40;
+}
+
+.btn-dark {
+    --bs-btn-bg: var(--mlb-black);
+    --bs-btn-border-color: var(--mlb-black);
+    --bs-btn-hover-bg: var(--mlb-green-dark);
+    --bs-btn-hover-border-color: var(--mlb-green-dark);
+    --bs-btn-active-bg: var(--mlb-green-dark);
+    --bs-btn-active-border-color: var(--mlb-green-dark);
+}
+
+/* Formularios */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--mlb-red);
+    box-shadow: 0 0 0 0.25rem rgba(214, 40, 40, 0.2);
+}
+
+/* Cabecera y navegación */
+.site-header {
+    background-color: var(--mlb-black);
+    border-bottom: 4px solid var(--mlb-red);
+}
+
+.navbar {
+    --bs-navbar-color: #ffffff;
+    --bs-navbar-hover-color: #ffffff;
+    --bs-navbar-active-color: #ffffff;
+    --bs-navbar-nav-link-padding-x: 1rem;
+}
+
+.navbar .nav-link {
+    border-radius: 50rem;
+    transition: background-color 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.navbar .nav-link.active {
+    background-color: var(--mlb-black);
+}
+
+/* Logotipo */
+.logo-img {
+    transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: rotate(-8deg) scale(1.05);
+}
+
+.hover-light:hover {
+    color: #ffffff !important;
+    text-decoration: underline;
+}
+
+/* Sección Hero con los puntos de la mariquita */
+.hero-section {
+    background-color: var(--mlb-red);
+    background-image:
+        radial-gradient(circle, var(--mlb-black) 0 22px, transparent 23px),
+        radial-gradient(circle, var(--mlb-black) 0 22px, transparent 23px);
+    background-size: 140px 140px;
+    background-position: 0 0, 70px 70px;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(214, 40, 40, 0.85) 0%, rgba(214, 40, 40, 0.6) 55%, rgba(0, 0, 0, 0.35) 100%);
+    pointer-events: none;
+}
+
+.hero-box {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Tarjetas */
+.card-miraculous {
+    border-top: 4px solid var(--mlb-red) !important;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.card-cat {
+    border-top-color: var(--mlb-green) !important;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stars {
+    color: var(--mlb-gold);
+    white-space: nowrap;
+}
+
+.card blockquote {
+    font-style: italic;
+}
+
+/* Datos de la portada digital */
+.portada-datos dt {
+    color: var(--mlb-red);
+    font-family: var(--font-title);
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.portada-datos dd {
+    margin-bottom: 0;
+}
+
+/* Efectos Hover */
+.hover-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+.hover-primary:hover {
+    color: var(--mlb-red) !important;
+}
+
+/* Pie de página */
+.site-footer {
+    background-color: var(--mlb-black);
+    border-top: 4px solid var(--mlb-green);
+}
+
+/* Clases Útiles */
+.max-w-700 {
+    max-width: 700px;
+}
+
+.display-none {
+    display: none !important;
+}
