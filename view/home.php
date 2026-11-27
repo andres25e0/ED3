@@ -70,7 +70,7 @@
                     <dt>Evidencia</dt>
                     <dd>Evidencia de desempeño Unidad 3: Desarrollo de Back-end</dd>
                 </dl>
-                <a href="https://github.com/andres25e0/miraculous-resenas" target="_blank" rel="noopener" class="btn btn-dark"><i class="fa-brands fa-github me-1"></i> Repositorio en GitHub</a>
+                <a href="https://github.com/andres25e0/ED3" target="_blank" rel="noopener" class="btn btn-dark"><i class="fa-brands fa-github me-1"></i> Repositorio en GitHub</a>
             </div>
             <div class="col-lg-7">
                 <div class="card shadow-sm border-0 card-miraculous">
