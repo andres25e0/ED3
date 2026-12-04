@@ -36,7 +36,7 @@
                                 <input type="hidden" name="id" value="<?=$season->getId()?>">
                                 <button type="submit" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-pen me-1"></i> Editar</button>
                             </form>
-                            <form method="post" action="./delete" class="form-delete" data-confirm="¿Eliminar esta temporada? También se eliminarán sus reseñas.">
+                            <form method="post" action="./delete" class="form-delete" data-confirm="¿Eliminar esta temporada? También se eliminarán sus reseñas y episodios.">
                                 <input type="hidden" name="id" value="<?=$season->getId()?>">
                                 <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-trash me-1"></i> Eliminar</button>
                             </form>

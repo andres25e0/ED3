@@ -4,7 +4,7 @@
             <div class="col-lg-8 hero-box">
                 <span class="badge bg-dark fs-6 mb-3 px-3 py-2 rounded-pill"><i class="fa-solid fa-star me-1"></i> Equipo Miraculous</span>
                 <h2 class="display-5 fw-bold mb-3 text-white">Reseñas de temporadas de Miraculous</h2>
-                <p class="lead mb-4">Consulta las temporadas de <em>Miraculous: Las aventuras de Ladybug</em> y comparte tu opinión con reseñas y calificaciones de 1 a 5 estrellas.</p>
+                <p class="lead mb-4">Consulta las temporadas, episodios, personajes y Miraculous de <em>Miraculous: Las aventuras de Ladybug</em> y comparte tu opinión con reseñas y calificaciones de 1 a 5 estrellas.</p>
                 <a href="./temporadas/main" class="btn btn-light btn-lg px-4 shadow mb-2"><i class="fa-solid fa-tv me-1"></i> Ver temporadas</a>
                 <a href="./resenas/main" class="btn btn-dark btn-lg px-4 shadow mb-2"><i class="fa-solid fa-pen-to-square me-1"></i> Escribir reseña</a>
             </div>
@@ -17,7 +17,7 @@
     <div class="container">
         <div class="text-center max-w-700 mx-auto mb-4">
             <h2 class="h3 fw-bold mb-2">¿Qué puedes hacer aquí?</h2>
-            <p class="text-muted">Este sistema reúne la información de cada temporada de la serie y las reseñas que escriben los usuarios registrados.</p>
+            <p class="text-muted">Este sistema reúne la información de cada temporada de la serie, sus episodios, personajes y Miraculous, además de las reseñas que escriben los usuarios registrados.</p>
         </div>
         <div class="row g-4">
             <div class="col-md-4">
@@ -50,6 +50,36 @@
                     </div>
                 </article>
             </div>
+            <div class="col-md-4">
+                <article class="card h-100 shadow-sm border-0 hover-lift card-miraculous card-cat text-center">
+                    <div class="card-body p-4">
+                        <div class="icon-circle bg-success text-white mx-auto mb-3"><i class="fa-solid fa-mask fs-4"></i></div>
+                        <h3 class="h5 fw-bold">Personajes</h3>
+                        <p class="text-muted small">Registra a los héroes y su identidad secreta. <strong>Requiere iniciar sesión.</strong></p>
+                        <a href="./personajes/main" class="btn btn-outline-primary btn-sm">Ir a personajes</a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="card h-100 shadow-sm border-0 hover-lift card-miraculous text-center">
+                    <div class="card-body p-4">
+                        <div class="icon-circle bg-primary text-white mx-auto mb-3"><i class="fa-solid fa-film fs-4"></i></div>
+                        <h3 class="h5 fw-bold">Episodios</h3>
+                        <p class="text-muted small">Organiza los capítulos de cada temporada. <strong>Requiere iniciar sesión.</strong></p>
+                        <a href="./episodios/main" class="btn btn-outline-primary btn-sm">Ir a episodios</a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="card h-100 shadow-sm border-0 hover-lift card-miraculous card-cat text-center">
+                    <div class="card-body p-4">
+                        <div class="icon-circle bg-dark text-white mx-auto mb-3"><i class="fa-solid fa-gem fs-4"></i></div>
+                        <h3 class="h5 fw-bold">Miraculous</h3>
+                        <p class="text-muted small">Conoce las joyas, sus kwamis y sus poderes. <strong>Requiere iniciar sesión.</strong></p>
+                        <a href="./miraculous/main" class="btn btn-outline-primary btn-sm">Ir a Miraculous</a>
+                    </div>
+                </article>
+            </div>
         </div>
     </div>
 </section>
@@ -68,7 +98,7 @@
                     <dt>Profesora</dt>
                     <dd>Nancy Zuñiga E.</dd>
                     <dt>Evidencia</dt>
-                    <dd>Evidencia de desempeño Unidad 3: Desarrollo de Back-end</dd>
+                    <dd>Evidencia de producto Unidad 4: Publicación de Aplicaciones Web</dd>
                 </dl>
                 <a href="https://github.com/andres25e0/ED3" target="_blank" rel="noopener" class="btn btn-dark"><i class="fa-brands fa-github me-1"></i> Repositorio en GitHub</a>
             </div>
