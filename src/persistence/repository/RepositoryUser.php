@@ -20,6 +20,22 @@ class RepositoryUser extends Repository{
             throw $ex;
         }
     }
+    public function getByName(string $name):?User{
+        try{
+            $sql = "SELECT * FROM {$this->table} WHERE name = :name";
+            $parameters = ["name"=>$name];
+            $resultset = MyConnetion::getInstance()
+                ->query($sql,$parameters);
+            $object = null;
+            foreach($resultset as $row){
+                $object = $this->toObject($row);
+            }
+            return $object;
+        }catch(Exception $ex){
+            SimpleLogger::getInstance()->error("Se ha generado un error al procesar la funcion getByName",["error" => $ex->getMessage(),"clase"=>get_class($this)]);
+            throw $ex;
+        }
+    }
     protected function toObject($row):User{
         $obj = new User();
             $obj->setId($row["id"]);
