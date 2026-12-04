@@ -21,11 +21,15 @@ class MyConnetion{
         string $database = "miraculous_db",
         int $port = 3306
     ){
-        $this->host=$host;
-        $this->user=$user;
-        $this->password=$password;
-        $this->database=$database;
-        $this->port=$port;
+        $config = [];
+        if(file_exists("./config/database.local.php")){
+            $config = require("./config/database.local.php");
+        }
+        $this->host=$config["host"] ?? $host;
+        $this->user=$config["user"] ?? $user;
+        $this->password=$config["password"] ?? $password;
+        $this->database=$config["database"] ?? $database;
+        $this->port=(int)($config["port"] ?? $port);
     }
 public function connect(): PDO{
    if($this->pdo === null){

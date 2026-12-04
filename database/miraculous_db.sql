@@ -1,8 +1,11 @@
 CREATE DATABASE IF NOT EXISTS miraculous_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE miraculous_db;
 
+DROP TABLE IF EXISTS episode;
 DROP TABLE IF EXISTS review;
 DROP TABLE IF EXISTS season;
+DROP TABLE IF EXISTS character_profile;
+DROP TABLE IF EXISTS miraculous;
 DROP TABLE IF EXISTS user;
 
 CREATE TABLE user(
@@ -29,6 +32,31 @@ CREATE TABLE review(
     CONSTRAINT fk_review_season FOREIGN KEY (season_id) REFERENCES season(id) ON DELETE CASCADE
 );
 
+CREATE TABLE character_profile(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    alias VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL
+);
+
+CREATE TABLE episode(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    season_id INT NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    episode_number INT NOT NULL,
+    synopsis TEXT NOT NULL,
+    CONSTRAINT fk_episode_season FOREIGN KEY (season_id) REFERENCES season(id) ON DELETE CASCADE,
+    UNIQUE (season_id, episode_number)
+);
+
+CREATE TABLE miraculous(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    kwami VARCHAR(100) NOT NULL,
+    power VARCHAR(200) NOT NULL,
+    description TEXT NOT NULL
+);
+
 INSERT INTO user(name, phone, email, password) VALUES
 ('Administrador', '7771234567', 'admin@miraculous.com', '$2y$10$xB4YO7Tq//.1tbPi6qNHKOxLTm2rRAigVyi/bN.XgzjJBU9S1Xlte');
 
@@ -45,3 +73,14 @@ INSERT INTO review(season_id, author, rating, comment) VALUES
 (3, 'Andrés', 5, 'Las peleas en equipo hacen que sea de las mejores temporadas.'),
 (4, 'Karla', 4, 'La historia se vuelve más seria y el secreto de Marinette genera mucho drama.'),
 (5, 'José', 5, 'Un cierre épico, con muchas sorpresas para los fans.');
+
+INSERT INTO character_profile(name, alias, description) VALUES
+('Marinette Dupain-Cheng', 'Ladybug', 'Heroína de París y portadora del Miraculous de la mariquita.'),
+('Adrien Agreste', 'Cat Noir', 'Compañero de Ladybug y portador del Miraculous del gato.');
+
+INSERT INTO episode(season_id, name, episode_number, synopsis) VALUES
+(1, 'Orígenes: Ladybug y Cat Noir', 1, 'Marinette y Adrien comienzan su aventura como héroes.');
+
+INSERT INTO miraculous(name, kwami, power, description) VALUES
+('Miraculous de la mariquita', 'Tikki', 'Creación', 'Pendientes utilizados por Ladybug.'),
+('Miraculous del gato', 'Plagg', 'Destrucción', 'Anillo utilizado por Cat Noir.');
