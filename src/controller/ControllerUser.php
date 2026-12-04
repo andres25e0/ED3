@@ -15,6 +15,7 @@
         if($object->getId() < 0) throw new Exception("el ID del objeto no es valido");
         if($object->getName() === "") throw new Exception("Se debe proporcionar un nombre");
         if($object->getEmail() === "") throw new Exception("Se debe de proporcionar un email");
+        if(!filter_var($object->getEmail(), FILTER_VALIDATE_EMAIL)) throw new Exception("El email no es válido");
         if($object->getPhone() === "") throw new Exception("Se debe de proporcionar un número");
         if($object->getPassword() === "") throw new Exception("Se debe de proporcionar una contraseña");
         $userEmail = $this->getRepository()->getByEmail($object->getEmail());
@@ -45,6 +46,7 @@ public function new():void{
                 $objUser->setPhone(trim($_POST["phone"]));
                 $objUser->setEmial(trim($_POST["email"]));
                 if($_POST["password"] !== ""){
+                    if(strlen($_POST["password"]) < 8) throw new Exception("La contraseña debe tener al menos 8 caracteres");
                     $passwordSeguro = password_hash($_POST["password"], PASSWORD_DEFAULT);
                     $objUser->setPassword($passwordSeguro);
                 }else if($objUser->getId() != 0){
@@ -90,10 +92,11 @@ public function login():void{
         $errors = [];
         try{
             if(!empty($_POST)){
-                $email = trim($_POST["email"]);
+                $usuario = trim($_POST["usuario"]);
                 $password = $_POST["password"];
 
-                $user = $this->getRepository()->getByEmail($email);
+                $user = $this->getRepository()->getByEmail($usuario);
+                if($user == null) $user = $this->getRepository()->getByName($usuario);
                 if($user == null) throw new Exception("No se ha encontrado el usuario");
 
                 if(!password_verify($password, $user->getPassword()))

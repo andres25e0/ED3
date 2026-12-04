@@ -70,6 +70,54 @@ class FrontController{
                 $this->checkLogin();
                 ControllerUser::getInstance()->delete();
                 break;
+            case "/personajes/main":
+                $this->checkLogin();
+                ControllerCharacter::getInstance()->main();
+                break;
+            case "/personajes/new":
+                $this->checkLogin();
+                ControllerCharacter::getInstance()->new();
+                break;
+            case "/personajes/edit":
+                $this->checkLogin();
+                ControllerCharacter::getInstance()->edit();
+                break;
+            case "/personajes/delete":
+                $this->checkLogin();
+                ControllerCharacter::getInstance()->delete();
+                break;
+            case "/episodios/main":
+                $this->checkLogin();
+                ControllerEpisode::getInstance()->main();
+                break;
+            case "/episodios/new":
+                $this->checkLogin();
+                ControllerEpisode::getInstance()->new();
+                break;
+            case "/episodios/edit":
+                $this->checkLogin();
+                ControllerEpisode::getInstance()->edit();
+                break;
+            case "/episodios/delete":
+                $this->checkLogin();
+                ControllerEpisode::getInstance()->delete();
+                break;
+            case "/miraculous/main":
+                $this->checkLogin();
+                ControllerMiraculous::getInstance()->main();
+                break;
+            case "/miraculous/new":
+                $this->checkLogin();
+                ControllerMiraculous::getInstance()->new();
+                break;
+            case "/miraculous/edit":
+                $this->checkLogin();
+                ControllerMiraculous::getInstance()->edit();
+                break;
+            case "/miraculous/delete":
+                $this->checkLogin();
+                ControllerMiraculous::getInstance()->delete();
+                break;
             default:
                 header("Location: {$this->prefix}/");
                 exit;
